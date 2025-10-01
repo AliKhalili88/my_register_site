@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simple Login</title>
+  <style>
+    /* Fullscreen center */
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f0f2f5;
+    }
+    /* Box style */
+    .box {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 280px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+      box-sizing: border-box;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      background: #0077ff;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    #welcome {
+      display: none;
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <input type="email" id="email" placeholder="yourgmail@gmail.com" />
+    <input type="password" id="password" placeholder="Password" />
+    <input type="password" id="password2" placeholder="Repeat Password" />
+    <button id="submitBtn">Submit</button>
+    <div id="welcome">Welcome Ali Khalili!</div>
+  </div>
+
+  <script>
+    document.getElementById('submitBtn').onclick = function() {
+      const email = document.getElementById('email').value.trim();
+      const pass1 = document.getElementById('password').value;
+      const pass2 = document.getElementById('password2').value;
+
+      if(!email.endsWith('@gmail.com')) {
+        alert('Please enter a Gmail address');
+        return;
+      }
+      if(pass1.length < 6) {
+        alert('Password must be at least 6 characters');
+        return;
+      }
+      if(pass1 !== pass2) {
+        alert('Passwords do not match');
+        return;
+      }
+
+      // If all okay, show welcome message
+      document.getElementById('welcome').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
